@@ -1,0 +1,32 @@
+body {
+  scroll-behavior: smooth;
+  font-family: 'Poppins', sans-serif;
+}
+
+.section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.navbar-dark .nav-link {
+  color: #ddd;
+  transition: 0.3s;
+}
+
+.navbar-dark .nav-link:hover {
+  color: #00c6cf;
+}
+
+.btn-outline-danger {
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+footer {
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}

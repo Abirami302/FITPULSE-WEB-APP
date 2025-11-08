@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trainer Management | FitPulse</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f4f8fb; }
+    .trainer-card { transition: 0.3s; border-radius: 15px; overflow: hidden; box-shadow: 0 3px 6px rgba(0,0,0,0.1); }
+    .trainer-card:hover { transform: translateY(-4px); }
+    .trainer-img { width: 100%; height: 180px; object-fit: cover; }
+    .trainer-info { padding: 15px; }
+    .form-section { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 6px rgba(0,0,0,0.1); }
+    .btn-custom { background: #00a389; color: white; }
+  </style>
+</head>
+<body>
+  <div class="container py-5">
+    <h2 class="text-center mb-4 fw-bold">👨‍🏫 Trainer Management</h2>
+
+    <div class="form-section mb-5">
+      <h5>Add New Trainer</h5>
+      <form id="trainerForm" class="row g-3 mt-1">
+        <div class="col-md-4"><input type="text" id="name" class="form-control" placeholder="Name" required></div>
+        <div class="col-md-4"><input type="email" id="email" class="form-control" placeholder="Email" required></div>
+        <div class="col-md-4"><input type="password" id="password" class="form-control" placeholder="Password" required></div>
+        <div class="col-md-3"><input type="text" id="city" class="form-control" placeholder="City"></div>
+        <div class="col-md-3"><input type="text" id="specialization" class="form-control" placeholder="Specialization" required></div>
+        <div class="col-md-2"><input type="number" id="experience" class="form-control" placeholder="Experience (yrs)"></div>
+        <div class="col-md-2"><input type="text" id="contact" class="form-control" placeholder="Contact"></div>
+        <div class="col-md-12"><textarea id="bio" class="form-control" placeholder="Short bio..."></textarea></div>
+        <div class="col-md-12 text-end"><button type="submit" class="btn btn-custom px-5">Add Trainer</button></div>
+      </form>
+    </div>
+
+    <h4 class="mb-3 fw-bold">All Trainers</h4>
+    <div id="trainerList" class="row gy-4"></div>
+  </div>
+
+<script>
+const user = JSON.parse(localStorage.getItem('fitpulse_user'));
+if (!user || user.role !== 'admin') {
+  alert('Access denied! Only admins can manage trainers.');
+  window.location.href = 'dashboard.html';
+}
+
+async function loadTrainers() {
+  try {
+    const res = await fetch('/api/trainers');
+    if (!res.ok) {
+      const txt = await res.text();
+      console.error('/api/trainers failed:', res.status, txt);
+      document.getElementById('trainerList').innerHTML = `<p class="text-center text-muted">Could not load trainers (server error).</p>`;
+      return;
+    }
+    const data = await res.json();
+    const container = document.getElementById('trainerList');
+    container.innerHTML = '';
+
+    if (!data || data.length === 0) {
+      container.innerHTML = '<p class="text-center text-muted">No trainers found.</p>';
+      return;
+    }
+
+    data.forEach(t => {
+      // choose a portrait based on trainer_id to keep consistency
+      const idNum = t.trainer_id || (t.user_id || Math.floor(Math.random()*100));
+      const imgUrl = `https://randomuser.me/api/portraits/men/${idNum % 90}.jpg`;
+      container.innerHTML += `
+      <div class="col-md-4">
+        <div class="trainer-card">
+          <img src="${imgUrl}" class="trainer-img" alt="${t.name}">
+          <div class="trainer-info">
+            <h5>${t.name}</h5>
+            <p><strong>Specialization:</strong> ${t.specialization || '-'}</p>
+            <p><strong>Experience:</strong> ${t.experience || 0} yrs</p>
+            <p><strong>City:</strong> ${t.city || '-'}</p>
+            <p class="text-muted small">${t.bio || ''}</p>
+            <button class="btn btn-danger btn-sm" onclick="deleteTrainer(${t.trainer_id})">Delete</button>
+          </div>
+        </div>
+      </div>`;
+    });
+  } catch (err) {
+    console.error('Error fetching trainers:', err);
+    document.getElementById('trainerList').innerHTML = `<p class="text-center text-muted">Network error loading trainers.</p>`;
+  }
+}
+
+document.getElementById('trainerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const payload = {
+    name: document.getElementById("name").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    password: document.getElementById("password").value,
+    city: document.getElementById("city").value.trim(),
+    specialization: document.getElementById("specialization").value.trim(),
+    experience: document.getElementById("experience").value || null,
+    contact: document.getElementById("contact").value.trim(),
+    bio: document.getElementById("bio").value.trim()
+  };
+
+  try {
+    const res = await fetch('/api/trainers', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const errTxt = await res.text();
+      console.error('Trainer add failed', res.status, errTxt);
+      // try to parse JSON error:
+      try {
+        const j = JSON.parse(errTxt);
+        alert(j.message || 'Failed to add trainer');
+      } catch {
+        alert('Failed to add trainer (server error). Check console.');
+      }
+      return;
+    }
+    const json = await res.json();
+    alert(json.message || 'Trainer added');
+    // reset form
+    document.getElementById('trainerForm').reset();
+    // reload trainers
+    loadTrainers();
+  } catch (err) {
+    console.error('Network error adding trainer:', err);
+    alert('Network error. Check server.');
+  }
+});
+
+async function deleteTrainer(id) {
+  if (!confirm('Delete this trainer?')) return;
+  try {
+    const res = await fetch(`/api/trainers/${id}`, { method: 'DELETE' });
+    if (!res.ok) {
+      const text = await res.text();
+      console.error('Delete failed', res.status, text);
+      alert('Delete failed. Check console.');
+      return;
+    }
+    const j = await res.json();
+    alert(j.message || 'Deleted');
+    loadTrainers();
+  } catch (err) {
+    console.error('Network error deleting trainer:', err);
+    alert('Network error.');
+  }
+}
+
+// initial load
+loadTrainers();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+<div style="padding: 30px; font-family: Arial;">
+  <h2>Nutrition & BMI Checker</h2>
+  <div style="margin-top: 20px;">
+    <label>Height (cm):</label>
+    <input id="height" type="number" placeholder="e.g. 170"><br><br>
+    <label>Weight (kg):</label>
+    <input id="weight" type="number" placeholder="e.g. 65"><br><br>
+    <button onclick="calcBMI()">Calculate BMI</button>
+  </div>
+  <div id="result" style="margin-top: 25px; font-size: 18px;"></div>
+</div>
+
+<script>
+function calcBMI() {
+  const h = parseFloat(document.getElementById('height').value);
+  const w = parseFloat(document.getElementById('weight').value);
+  if (!h || !w) return alert('Please enter valid height and weight.');
+  const bmi = (w / ((h / 100) ** 2)).toFixed(1);
+  let msg = `<p>Your BMI is <b>${bmi}</b></p>`;
+  if (bmi < 18.5)
+    msg += `<p>You're <b>Underweight</b>. Recommended: Bulking Diet — Eat calorie-dense meals with nuts, oats, eggs, milk, and bananas.</p>`;
+  else if (bmi < 25)
+    msg += `<p>You have a <b>Healthy Maintenance Diet</b>. Continue balanced nutrition.</p>`;
+  else
+    msg += `<p>You're <b>Overweight</b>. Recommended: Fat Loss Diet — Focus on lean protein, salads, and avoid sugary foods.</p>`;
+  document.getElementById('result').innerHTML = msg;
+}
+</script>

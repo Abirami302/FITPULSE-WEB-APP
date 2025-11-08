@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitPulse | Fitness for Everyone</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- AOS Animation -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    * { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+    body { background-color: #fff; color: #333; }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: #00b894 !important;
+      letter-spacing: 1px;
+    }
+
+    .nav-link {
+      color: #333 !important;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: #00b894 !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1571019613576-2b22c76fd955?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-top: 15px;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+    }
+
+    .btn-main {
+      background: #00b894;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 30px;
+      font-weight: 600;
+      border: none;
+      margin-top: 20px;
+    }
+
+    .btn-main:hover { background: #019874; }
+
+    /* Sections */
+    section { padding: 80px 0; }
+
+    #about {
+      background-color: #f8f9fa;
+      text-align: center;
+    }
+
+    #features .card {
+      border: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    #features .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    #advice {
+      background: #f0fefb;
+    }
+
+    #contact {
+      background-color: #00b894;
+      color: white;
+      text-align: center;
+    }
+
+    footer {
+      background: #023e3e;
+      color: #ddd;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">FitPulse</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <!-- Scroll / Info Sections -->
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+
+          <!-- CRUD Feature Pages -->
+          <li class="nav-item"><a class="nav-link" href="workouts.html">Workouts</a></li>
+          <li class="nav-item"><a class="nav-link" href="challenges.html">Challenges</a></li>
+          <li class="nav-item"><a class="nav-link" href="trainers.html">Trainers</a></li>
+          <li class="nav-item"><a class="nav-link" href="nutrition.html">Nutrition</a></li>
+          <li class="nav-item"><a class="nav-link" href="leaderboard.html">Leaderboard</a></li>
+
+          <!-- Extra / Wellness Info -->
+          <li class="nav-item"><a class="nav-link" href="#advice">Wellness</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Join</a></li>
+
+          <!-- Auth Buttons -->
+          <li class="nav-item"><a class="btn btn-main ms-3" href="signup.html">Sign Up</a></li>
+          <li class="nav-item"><a class="btn btn-outline-success ms-2" href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div data-aos="fade-up">
+      <h1>Transform Your Fitness Journey with FitPulse</h1>
+      <p>Track. Train. Transform. — Your all-in-one fitness companion.</p>
+      <a href="#about" class="btn btn-main">Explore More</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container" data-aos="fade-up">
+      <h2 class="fw-bold mb-4">About FitPulse</h2>
+      <p class="lead">FitPulse helps you take control of your health and wellness with customized workout plans, real trainers, and progress tracking. Designed for everyone — from beginners to athletes — it’s fitness made smart, simple, and sustainable.</p>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features">
+    <div class="container" data-aos="fade-up">
+      <h2 class="text-center fw-bold mb-5">Our Features</h2>
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <img src="https://cdn-icons-png.flaticon.com/512/2960/2960663.png" width="60" class="mx-auto mb-3">
+            <h5>Personal Workouts</h5>
+            <p>Tailored training plans designed by certified trainers for all fitness levels.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <img src="https://cdn-icons-png.flaticon.com/512/2107/2107957.png" width="60" class="mx-auto mb-3">
+            <h5>Nutrition Guidance</h5>
+            <p>Smart meal suggestions and calorie tracking to match your fitness goals.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" width="60" class="mx-auto mb-3">
+            <h5>Challenge & Compete</h5>
+            <p>Join exciting challenges, climb leaderboards, and stay motivated!</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <img src="https://cdn-icons-png.flaticon.com/512/201/201623.png" width="60" class="mx-auto mb-3">
+            <h5>Track Progress</h5>
+            <p>Visualize your workouts, nutrition, and health metrics in real-time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advice / Resources -->
+  <section id="advice">
+    <div class="container" data-aos="fade-up">
+      <h2 class="text-center fw-bold mb-5">Wellness Tips</h2>
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <h5>Fitness</h5>
+            <p>Stay consistent — progress comes from discipline, not intensity.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <h5>Nutrition</h5>
+            <p>Balance your plate — proteins, carbs, and fats in the right proportions.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <h5>Self-Care</h5>
+            <p>Recovery is as important as training — hydrate and rest well.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <h5>Wellness</h5>
+            <p>Mind and body work together — make mental health a priority too.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Join Section -->
+  <section id="contact">
+    <div class="container" data-aos="fade-up">
+      <h2 class="fw-bold mb-3">Ready to Get Started?</h2>
+      <p>Join thousands of users transforming their fitness journey with FitPulse today.</p>
+      <a href="signup.html" class="btn btn-light mt-3">Join Now</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 FitPulse. All rights reserved.
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+  </script>
+
+  <!-- Navbar Dynamic Auth Logic -->
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const userStr = localStorage.getItem('fitpulse_user');
+    const navbar = document.querySelector('.navbar-nav');
+    if (!navbar) return;
+
+    if (userStr) {
+      const user = JSON.parse(userStr);
+      navbar.querySelectorAll('a[href="login.html"], a[href="signup.html"]').forEach(el => el.remove());
+
+      const dashboardLink = document.createElement('li');
+      dashboardLink.className = 'nav-item';
+      dashboardLink.innerHTML = `<a class="btn btn-outline-success ms-2" href="dashboard.html">Dashboard</a>`;
+      navbar.appendChild(dashboardLink);
+
+      const logoutItem = document.createElement('li');
+      logoutItem.className = 'nav-item';
+      logoutItem.innerHTML = `<button id="logoutBtn" class="btn btn-danger ms-2">Logout</button>`;
+      navbar.appendChild(logoutItem);
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem('fitpulse_user');
+        window.location.reload();
+      });
+    }
+  });
+  </script>
+
+</body>
+</html>
